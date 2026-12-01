@@ -1,0 +1,35 @@
+cabal-version:      3.0
+name:               retime-site
+version:            0.1.0.0
+synopsis:           Re-time website
+-- description:
+license:            BSD-2-Clause
+license-file:       LICENSE
+author:             Wisdurm
+maintainer:         luukas.kola@gmail.com
+-- copyright:
+category:           Web
+build-type:         Simple
+extra-doc-files:    CHANGELOG.md
+-- extra-source-files:
+
+common common
+    ghc-options: -Wall -threaded
+
+executable retime-site
+    import:           common
+
+    main-is:          Main.hs
+    -- other-modules:
+    -- other-extensions:
+    build-depends:    base ^>=4.18.2.1
+                    , text
+                    , bytestring
+                    , warp
+                    , wai
+                    , wai-extra
+                    , http-types
+                    , directory
+                    , cmark
+    hs-source-dirs:   app
+    default-language: GHC2021

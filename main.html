@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Bubba boey</title>
+		<style>
+			html {
+				color: #30291c;
+			}
+
+			.copyright {
+				background-color: wheat;
+				padding: 10px;
+			}
+
+			.main {
+				width: 100%;
+				vertical-align: top;
+			}
+
+			td {
+				padding: 6px;
+			}
+
+			dt {
+				font-weight:bold;
+				margin-bottom: 5px;
+			}
+
+			.top {
+				vertical-align: top;
+			}
+
+			table, td, tr {
+			}
+
+			table.nav td {
+				border-width: 0;
+			}
+
+			table.nav {
+				padding-left: 32px;
+				border-spacing: 0pt;
+			}
+
+			table.nav td {
+			}
+
+			table.navitem {
+				width: 100%;
+			}
+
+			table.navitem tr:nth-child(1) {
+				color: white;
+				background-color: orange;
+				font-weight: bold;
+				white-space: nowrap; /* Don't get cutoff */
+				}
+				 table.navitem tr:nth-child(2) {
+					 background-color: wheat;
+				 }
+
+				 table.navitem tr:nth-child(1) a {
+					 text-decoration: none;
+					 color: white;
+				 }
+
+				 .function {
+					 background-color: #ccaf7a;
+					 padding-left: 1em;
+				 }
+
+				 .function p {
+					 margin-top: 0.2em;
+				 }
+
+				 .object {
+					 background-color: #ccaf7a;
+					 padding-left: 1em;
+				 }
+
+				 .object p {
+					 margin-top: 0.2em;
+				 }
+
+				 .version {
+					 float: right;
+				 }
+
+				 .hide {
+					 float: right;
+					 font-size: large;
+					 cursor: pointer;
+				 }
+		</style>
+	</head>
+	<body>
+		<table>
+			<tr>
+				<!-- Main -->
+				<td class="main">
+					<a href="/index.md"><img src="/static/retime.svg"></a>
+					<table class="navitem">
+						<tr><td>
+								About
+						</td></tr>
+						<tr><td>
+								<b>Re-time</b> is a questionably-evaluated,
+								purely-list/object-oriented, interpreted
+								programming language.
+								<br>
+								The language was developed as just a fun little
+								project, made for fun and learning, rather than
+								actually being useful.
+								<br>
+								Nontheless, I have made this site to serve as a
+								hub for documentation related to Re-time since
+								it is kinda cool.
+						</td></tr>
+					</table>
+					<table class="navitem">
+						<tr><td>
+								Content
+						</td></tr>
+						<tr><td>
+								<dl>
+									{{Content}}
+								</dl>
+						</td></tr>
+					</table>
+				</td>
+				<!-- Nav -->
+				<td class="top">
+					<table class="navitem">
+						<tr>
+							<td>
+								About Runtime
+							</td>
+						</tr>
+						<tr>
+							<td>
+								<a href="/about.md">Who?</a>
+								<br>
+								<a href="/about.md">What?</a>
+								<br>
+								<a href="/about.md">Why?</a>
+							</td>
+						</tr>
+					</table>
+					<table class="navitem">
+						<tr>
+							<td>
+								Documentation
+							</td>
+						</tr>
+						<tr>
+							<td>
+								<a href="/installation.md">Installation</a>
+								<br>
+								<a href="/getting-started.md">Getting started</a>
+								<br>
+								<a href="/reference.md">Reference</a>
+							</td>
+						</tr>
+					</table>
+					<table class="navitem">
+						<tr>
+							<td>
+								Download
+							</td>
+						</tr>
+						<tr>
+							<td>
+								<a href="/installation.md">Binaries</a>
+								<br>
+								<a href="https://github.com/Wisdurm/retime/">Source</a>
+							</td>
+						</tr>
+					</table>
+					<table class="navitem">
+						<tr>
+							<td>
+								Contact
+							</td>
+						</tr>
+						<tr>
+							<td>
+								<a href="https://github.com/Wisdurm">Github</a>
+								<br>
+								<a href="https://wisdurm.fi/contact">Other socials</a>
+							</td>
+						</tr>
+					</table>
+				</td>
+		</table>
+		<div class="copyright">
+			The source code for this site is available at
+			<a href="https://github.com/Wisdurm/retime-site">my Github</a>
+		</div>
+	</body>
+</html>
