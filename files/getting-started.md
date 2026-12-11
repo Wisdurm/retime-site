@@ -10,7 +10,7 @@ page](/installation.md) and should now have a working Re-time environment.
 ## Repl
 
 When running Re-time without any arguments, you should be taken to the repl
-(Read-eval-print-loop) which, as it sounds, is an environment where everything
+(read-eval-print-loop) which, as it sounds, is an environment where everything
 you write is immediately evaluated and the result printed.
 
 ### Hello world
@@ -62,7 +62,7 @@ Re-time is always a function call. For example the following program is simply
 a nested function call.
 ```
 Series(
-	Set(x 2)
+	Set(x +(1 2))
 	Put("My favorite number is: ")
 	Print(x)
 	Exit(0))
@@ -130,12 +130,12 @@ data Object = Object [Symbol]
             | Thunk Ast.Ast
             | BuiltIn ([Symbol] -> (IORef Symtab) -> IO Symbol)
 ```
-This is the internal representation of an object in Re-time. Incase you aren't
+This is the internal representation of an object in Re-time. In case you aren't
 versed in Haskell, what this code means is that an object can internally be one
 of the following:
-- A list of symbols (objects or values)
-- A thunk (we will get to this)
-- or a built-in function. This is the asterisk (we will also get to this)
+- a list of symbols (objects or values)
+- a thunk (we will get to this)
+- or a built-in function. This is the asterisk (we will also get to this).
 
 So internally, an object is quite complex, and this will obviously often leak
 its way to the user experience, but in theory the language is still supposed to
@@ -198,7 +198,7 @@ simple.
 ```
 
 If you remember the definition of objects, you might be thinking something. What
-if we add Prints() to Object()?
+if we add Print()s to Object()?
 ```
 >> Object(Print(1) Print(2) Print(3))
 ```
@@ -220,8 +220,8 @@ thing.
 	things! This led to a lot of problems and is the primary difference between
 	Runtime and Re-time and is the key to how Re-time became usable.
 
-I've already called many things the "key" to Re-time, but evaluation may
-genuinely be the most important part.
+I've already called many things the key to Re-time, but evaluation may genuinely
+be the most important part.
 
 When we called Series(), the **evaluation strategy** of the program was quite
 simple. It evaluated Series(), and Series() evaluated all of its arguments.
@@ -232,8 +232,8 @@ It prints something. This leads to **questionable evaluation**, which is my own
 term for how Re-time works.
 
 There is also one important difference between lazy and questionable evaluation,
-which was very apparent when we printed the result of Object(): the thunk was
-not evaluated.
+which was very apparent when we printed the result of Object(): thunks need not
+necessarily be evaluated.
 
 #### Thunk
 
@@ -256,7 +256,7 @@ means that we can delay calculating it until later when we need it.
 
 In Re-time when we write an expression like Object(Print(123)) -- assuming
 Object() is evaluated -- the function Object() will be called with a thunk as an
-argument. The reason Object() shows the thunk an Series() doesn't is because
+argument. The reason Object() shows the thunk and Series() doesn't is because
 Series() chooses to evaluate its arguments. That is, functions are given thunks
 and can choose themselves whether or not they want to evaluate them.
 
@@ -276,7 +276,7 @@ Print() is a function which prints its arguments as numbers and, importantly,
 **does not** evaluate them. We can see how when given a thunk as an argument,
 Print() can simply choose not to evaluate it.
 
-On the other hand Log() is a function which is identical to Log(), except that
+On the other hand Log() is a function which is identical to Print(), except that
 it **does** evaluate its arguments.
 
 ##### Set()
@@ -300,8 +300,7 @@ using it very often.
 []
 ```
 The reason why Set() is very useful is specifically **because** it evaluates.
-Its arguably more important than the whole varible setting thing, altough that
-doesn't really make sense.
+It's arguably more important than the whole varible setting thing.
 
 The reason why this is so important is because unlike languages like Lisp, there
 is no operator or language feature which allows you to control evaluation
@@ -341,7 +340,7 @@ So what is evaluation? Evaluation is an operation which will do the following to
 an object:
 - If it is a list of symbols, it will evaluate all of its members and return
   the value of the last one. This may be recursive.
-- It it is a built-in function, it will call it
+- It it is a built-in function, it will call it.
 - If it is a thunk, it will first interpret it (??) and then evaluate it. What does
   this mean? Who knows.
 
@@ -361,7 +360,7 @@ variable created here? Simple: when needed. Whenever a variable is mentioned
 which does not yet exist in the current scope, it is automatically created at
 the current scope. By default its value will simply be an empty object.
 ```
->> Print(empty)
+>> Print(anything)
 []
 []
 ```
@@ -481,8 +480,53 @@ In the end, this will all come together to create a working function.
 16.0
 ```
 
-## Libraries
+## Syntax oddities
 
-### comments
+We've now gone over everything **needed** to write Re-time code. All that's left
+is a few minor language features and some library bloat.
 
-### call-calls
+### Comments
+
+Comments in Re-time start with `#` and continue for the rest of the line.
+```
+Series(#Begin
+	# Print Hello
+	Put("Hello")
+	# Bloat!
+	Put("world")
+)
+```
+There are no other types of comments in Re-time.
+
+### Call-calls
+
+Call-calls are a weird, hard to explain feature that is basically just this.
+```
+>> Object(1 2 3)
+[1.0 2.0 3.0]
+>> Object(1 2 3)()
+3.0
+```
+Just know that you can add extra parentheses at the end of expresssions and it
+changes how they work. This might seem useful, but it doesn't quite work how you
+would expect and I haven't found almost any use cases for this.
+
+The one use case for this is in loops.
+```
+Set(i 0)
+While(<(i 10) Object(Set(i +(i 1))
+                     Print(i))())
+```
+
+Overall it's just something to keep in mind.
+
+## Fin
+
+This is it. You are now a Re-time expert! You have read all the documentation
+that exists for an entire programming language!
+
+Where to go now? Well, you can head over to the [reference](/reference.md) to
+get information about the standard library, but otherwise that's about it.
+
+I hope you enjoy working with Re-time. If you end up writing any (even very
+small) programs, be sure to let me know!
