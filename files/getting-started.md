@@ -421,7 +421,7 @@ deep (usually), neither of the put statements will be evaluated and it will
 instead result in two thunks. Later when Welcome() is called, the object will be
 evaluated, and it will then evaluate both thunks, calling them both.
 
-### Double
+### Arguments
 
 What about arguments? Well this is why the arg state exists. When you evaluate a
 function it will place its arguments into the arg state before evaluating it.
@@ -519,6 +519,17 @@ While(<(i 10) Object(Set(i +(i 1))
 ```
 
 Overall it's just something to keep in mind.
+
+### Optional arguments
+
+Since arguments in Re-time functions just provide context to the arg state used
+to initialize new variables, there is no way to add "mandatory" arguments. You
+can check if args are empty, but they could also be provided empty objects
+purposefully.
+
+In the same vain, no standard library functions will (or should) throw errors if
+you fail to provide arguments or provide too many. There is no technical reason
+for this, it's just done for consistency.
 
 ## Fin
 

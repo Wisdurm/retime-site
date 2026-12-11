@@ -12,6 +12,7 @@ import qualified Data.Text.IO as T
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as BL
 import System.Directory
+import System.FilePath
 import CMark
 
 port :: Int
@@ -35,7 +36,7 @@ unknownPath = responseLBS status404 [] "404 Unknown path"
 
 getFile :: [T.Text] -> IO (Response)
 getFile pinfo = do
-  let path = "files/" ++ T.unpack (foldr (\p r -> r `T.append` p ) "" pinfo)
+  let path = foldl (\p r -> p </> (T.unpack r)) "files/" pinfo
   b <- doesFileExist path
   if b then do
     file <- T.readFile path
@@ -56,6 +57,7 @@ app req res
       ["static", file] ->
         res (responseFile status200 [(hContentType, getMime file)]
              ("static/"++(T.unpack file)) Nothing)
+      [] -> getFile ["index.md"] >>= res
       _ -> getFile (pathInfo req) >>= res
   | otherwise = res unknownPath
 
