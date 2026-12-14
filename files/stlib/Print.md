@@ -3,6 +3,9 @@
 The `Print()` function prints its arguments as numbers to standard output.
 Arguments are not evaluated.
 
+For more on how objects are interpreted as strings by Print(), see "print
+conversion" in [type conversion](/type-conversion.md).
+
 ## Try it
 ```
 # Prints 1.0
@@ -12,7 +15,7 @@ Print(1)
 Print(1 2 3)
 
 # Prints a thunk
-Prints(Object(1 2 3))
+Print(Object(1 2 3))
 
 # Prints [1.0 2.0 3.0]
 Set(x Object(1 2 3))

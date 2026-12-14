@@ -3,6 +3,9 @@
 The `Log()` function prints its arguments as numbers to standard output.
 Arguments are evaluated.
 
+For more on how objects are interpreted as strings by Log(), see "print
+conversion" in [type conversion](/type-conversion.md).
+
 ## Try it
 ```
 # Prints 1.0

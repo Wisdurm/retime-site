@@ -1,3 +1,9 @@
+# Syntax
+
+# Language
+
+- [Conversion](/type-conversion.md) - How objects can be interpreted as different types
+
 # Standard library
 
 - [Nil()](/stlib/Nil.md) - Does nothing
@@ -7,7 +13,6 @@
 - [Put()](/stlib/Put.md) - Prints strings
 - [Input()](/stlib/Input.md) - Gets string from stdin
 - [Series()](/stlib/Series.md) - Evaluates a series of arguments
-- [Convert()](/stlib/Convert.md) - Sets the arguments of an object
 - [Copy()](/stlib/Copy.md) - Copies the value of a symbol into an object
 - [Set()](/stlib/Set.md) - Copies the value of a symbol into an object, evaluates
 - [Object()](/stlib/Object.md) - Constructs an object from symbols
@@ -21,6 +26,11 @@
 - [Including()](/stlib/Including.md) - Run file as Re-time code and evaluate
   body in the same scope
 - [Exit()](/stlib/Exit.md) - Exits the program
+
+## To be added
+
+- Or()
+- And()
 
 # Math library
 
