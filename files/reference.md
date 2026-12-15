@@ -1,5 +1,7 @@
 # Syntax
 
+- [Identifiers](/identifiers.md) - Identifiers
+
 # Language
 
 - [Conversion](/type-conversion.md) - How objects can be interpreted as different types
@@ -27,15 +29,15 @@
   body in the same scope
 - [Exit()](/stlib/Exit.md) - Exits the program
 
-## To be added
+## To be added (to the language)
 
 - Or()
 - And()
 
 # Math library
 
-- [+()](/stlib/Add.md) - Add arguments
-- [-()](/stlib/Negate.md) - Negate arguments
-- [*()](/stlib/Multiply.md) - Multiply arguments
-- [=()](/stlib/Compare.md) - Compare arguments' identicality
-- [<()](/stlib/Smaller.md) - Compare arguments' value
+- [+()](/mathlib/Add.md) - Add arguments
+- [-()](/mathlib/Negate.md) - Negate arguments
+- [*()](/mathlib/Multiply.md) - Multiply arguments
+- [=()](/mathlib/Compare.md) - Compare arguments' identicality
+- [<()](/mathlib/Smaller.md) - Compare arguments' value
